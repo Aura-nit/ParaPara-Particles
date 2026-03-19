@@ -5,6 +5,9 @@
   <meta charset="UTF-8" />
   <link rel="icon" type="image/svg+xml" href="./vite.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@800&display=swap" rel="stylesheet">
   <title>Hand Particle App</title>
   <style>
     body {
@@ -48,14 +51,467 @@
       z-index: 3;
       pointer-events: none;
     }
+
+    #technique-name {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Shippori Mincho', serif;
+      font-weight: 800;
+      font-size: 5rem;
+      color: white;
+      z-index: 10;
+      pointer-events: none;
+      opacity: 0;
+      text-shadow:
+        0 0 20px rgba(255, 255, 255, 0.8),
+        0 0 40px rgba(255, 255, 255, 0.4),
+        0 0 80px rgba(255, 255, 255, 0.2);
+      letter-spacing: 0.3em;
+      -webkit-text-stroke: 2px rgba(0, 0, 0, 0.8);
+      paint-order: stroke fill;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .domain-chars {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .domain-char {
+      position: absolute;
+      font-family: 'Shippori Mincho', serif;
+      font-weight: 800;
+      font-size: 8rem;
+      color: white;
+      text-shadow:
+        0 0 20px #fff,
+        0 0 40px #fff,
+        0 0 80px #fff;
+      -webkit-text-stroke: 2px rgba(0, 0, 0, 0.8);
+      paint-order: stroke fill;
+      opacity: 0;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 50vw;
+      height: 50vh;
+    }
+
+    .domain-char:nth-child(1) {
+      top: 0;
+      left: 0;
+    }
+
+    .domain-char:nth-child(2) {
+      top: 0;
+      left: 50%;
+    }
+
+    .domain-char:nth-child(3) {
+      top: 50%;
+      left: 0;
+    }
+
+    .domain-char:nth-child(4) {
+      top: 50%;
+      left: 50%;
+    }
+
+    .domain-char.show {
+      animation: domain-char-appear 1.5s ease-out forwards;
+    }
+
+    .domain-char:nth-child(1).show {
+      animation-delay: 0s;
+    }
+
+    .domain-char:nth-child(2).show {
+      animation-delay: 0.15s;
+    }
+
+    .domain-char:nth-child(3).show {
+      animation-delay: 0.3s;
+    }
+
+    .domain-char:nth-child(4).show {
+      animation-delay: 0.45s;
+    }
+
+    @keyframes domain-char-appear {
+      0% {
+        opacity: 0;
+        transform: scale(0.3);
+        filter: blur(12px);
+      }
+
+      25% {
+        opacity: 1;
+        transform: scale(1.15);
+        filter: blur(0px);
+      }
+
+      65% {
+        opacity: 1;
+        transform: scale(1.0);
+        filter: blur(0px);
+      }
+
+      100% {
+        opacity: 0;
+        transform: scale(1.4);
+        filter: blur(6px);
+      }
+    }
+
+    #technique-name.show {
+      animation: technique-appear 1.2s ease-out forwards;
+    }
+
+    @keyframes technique-appear {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.5);
+        filter: blur(10px);
+      }
+
+      20% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.1);
+        filter: blur(0px);
+      }
+
+      60% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.0);
+        filter: blur(0px);
+      }
+
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(1.5);
+        filter: blur(4px);
+      }
+    }
+
+    /* --- New Game UI Styles --- */
+
+    #start-menu {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      z-index: 20;
+      color: white;
+      font-family: 'Shippori Mincho', serif;
+      background: rgba(0, 0, 0, 0.5);
+      transition: opacity 0.5s;
+    }
+
+    .start-menu-half {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-right: 2px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .start-menu-half:last-child {
+      border-right: none;
+    }
+
+    .start-menu-half h2 {
+      font-size: 3rem;
+      font-weight: 800;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+      margin-bottom: 2rem;
+    }
+
+    .start-menu-half p {
+      font-size: 1.5rem;
+      opacity: 0.8;
+    }
+
+    .selection-feedback {
+      margin-top: 2rem;
+      width: 0%;
+      height: 10px;
+      background-color: white;
+      border-radius: 5px;
+      transition: width 0.1s linear;
+    }
+
+    #battle-hud {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 15;
+      pointer-events: none;
+      display: none;
+      color: white;
+      font-family: sans-serif;
+    }
+
+    #score-display {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      font-size: 2rem;
+      font-weight: bold;
+      text-shadow: 0 0 5px black;
+    }
+
+    #target-prompt-container {
+      position: absolute;
+      bottom: 10%;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    #target-prompt {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 4rem;
+      font-weight: 800;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+      margin-bottom: 1rem;
+    }
+
+    #timer-bar-container {
+      width: 50%;
+      height: 10px;
+      background: rgba(255, 0, 0, 0.3);
+      border-radius: 5px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    #timer-bar {
+      width: 100%;
+      height: 100%;
+      background: red;
+      transition: width 0.1s linear, background-color 0.3s;
+    }
+
+    #timer-bar.flash {
+      background: #00ff00;
+      box-shadow: 0 0 10px #00ff00;
+    }
+
+    #time-bonus-popup {
+      position: absolute;
+      top: -30px;
+      right: 0;
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #00ff00;
+      text-shadow: 0 0 5px black;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #time-bonus-popup.show {
+      animation: float-up-fade 1s ease-out forwards;
+    }
+
+    @keyframes float-up-fade {
+      0% {
+        opacity: 1;
+        transform: translateY(0) scale(1.5);
+      }
+
+      100% {
+        opacity: 0;
+        transform: translateY(-30px) scale(1);
+      }
+    }
+
+    #game-over-screen {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 25;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-family: sans-serif;
+    }
+
+    #game-over-screen h1 {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 5rem;
+      color: red;
+      text-shadow: 0 0 20px red;
+      margin-bottom: 2rem;
+    }
+
+    #ranking-board {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 20px;
+      border-radius: 10px;
+      min-width: 300px;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    #ranking-board h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    #ranking-list {
+      list-style: none;
+      padding: 0;
+      font-size: 1.2rem;
+    }
+
+    #ranking-list li {
+      margin: 10px 0;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .return-prompt {
+      font-size: 1.5rem;
+      animation: pulse 1.5s infinite;
+    }
+
+    #reset-ranking-btn {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 1rem;
+      background: transparent;
+      border: 2px solid cyan;
+      color: cyan;
+      cursor: pointer;
+      border-radius: 5px;
+      transition: background 0.2s;
+      font-family: inherit;
+      pointer-events: auto;
+      /* Allow clicking even inside the game over overlay if needed */
+    }
+
+    #reset-ranking-btn:hover {
+      background: cyan;
+      color: black;
+    }
+
+    .fade-out {
+      animation: fade-out-anim 0.5s ease-out forwards;
+    }
+
+    @keyframes fade-out-anim {
+      0% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      100% {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+    }
+
+    #return-countdown-overlay {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Shippori Mincho', serif;
+      font-weight: 800;
+      font-size: 8rem;
+      color: white;
+      text-shadow: 0 0 20px cyan, 0 0 40px cyan;
+      z-index: 30;
+      pointer-events: none;
+      display: none;
+      text-align: center;
+    }
+
+    @keyframes pulse {
+      0% {
+        opacity: 0.5;
+      }
+
+      50% {
+        opacity: 1;
+      }
+
+      100% {
+        opacity: 0.5;
+      }
+    }
   </style>
-  <script type="module" crossorigin src="./assets/index-uVz-KbAg.js"></script>
+  <script type="module" crossorigin src="./assets/index-DYafaqqS.js"></script>
 </head>
 
 <body>
   <div id="loading">Loading AI Model...</div>
   <video id="video-input" autoplay playsinline></video>
   <div id="app"></div>
+  <div id="technique-name"></div>
+
+  <!-- Main Menu -->
+  <div id="start-menu">
+    <div class="start-menu-half" id="menu-left">
+      <h2>遊びモード</h2>
+      <p>左手を上げて選択</p>
+      <div class="selection-feedback" id="feedback-left"></div>
+    </div>
+    <div class="start-menu-half" id="menu-right">
+      <h2>バトルモード</h2>
+      <p>右手を上げて選択</p>
+      <div class="selection-feedback" id="feedback-right"></div>
+    </div>
+  </div>
+
+  <!-- Battle HUD -->
+  <div id="battle-hud">
+    <div id="score-display">Score: 0</div>
+    <div id="target-prompt-container">
+      <div id="target-prompt">茈</div>
+      <div id="timer-bar-container">
+        <div id="timer-bar"></div>
+        <div id="time-bonus-popup">+0.0s</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Over Screen -->
+  <div id="game-over-screen">
+    <h1>GAME OVER</h1>
+    <div id="ranking-board">
+      <h3>=== TOP 5 ===</h3>
+      <ol id="ranking-list">
+        <!-- populated by JS -->
+      </ol>
+      <button id="reset-ranking-btn">ランキングをリセット</button>
+    </div>
+    <div class="return-prompt">両手を上げてメニューに戻る</div>
+  </div>
+
+  <!-- Global Return Countdown -->
+  <div id="return-countdown-overlay"></div>
+
 </body>
 
 </html>
