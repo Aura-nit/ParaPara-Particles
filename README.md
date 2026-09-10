@@ -67,7 +67,3 @@ npm run build
 ```bash
 npm run preview
 ```
-
-## ライセンス
-
-This project is private.
